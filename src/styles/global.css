@@ -1,0 +1,25 @@
+/* ---- RESET ---- */
+*{
+border: 0;
+padding: 0;
+margin: 0;
+text-decoration: none;
+list-style: none;
+box-sizing: border-box;
+}
+
+:root{
+    --color-brand:#B5985E;
+    --color-ground:#Ffff;
+    --color-black:#000000;
+    --color-red:#BE1323;
+    --color-text:#F0F0F0;
+
+    --font-size-h1:60px;
+    --font-size-h2:48px;
+    --font-size-h3:32px;
+    --font-size-h4:24px;
+
+    --font-text: "Gilda Display", sans-serif;
+    --font-size-body:16px;
+}

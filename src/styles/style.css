@@ -1,0 +1,14 @@
+@import url(./global.css);
+
+header{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;  
+    background-color: var(--color-black);
+}
+.header-navigation{
+    font-family: var(--font-text);
+    font-size: var(--font-size-h2);
+    font-weight:400px ;
+    color: var(--color-text);
+}

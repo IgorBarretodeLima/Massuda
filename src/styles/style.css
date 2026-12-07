@@ -73,3 +73,111 @@ h1{
 main h1 span{
     color: var(--color-brand);
 }
+
+.section-history {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80vh;
+    background-color: var(--color-ground);
+    gap: 160px;
+    padding: 60px 60px 45px 120px;
+}
+
+.about-content {
+    flex: 1;
+    order: 2;
+}
+
+.about-images {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    order: 1;
+}
+
+.about-images img {
+    display: block;
+    gap: 20px 260px 20px 120px;
+    width: 600px;
+    height: 350px;
+    object-fit: cover;
+}
+.about-content {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+
+.about-content p{
+    font-family: var(--font-text);
+    font-size: var(--font-size-body);
+    color: var(--color-black);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    font-weight: 400;
+     width: 800px;
+}
+.about-content h2{
+    font-family: var(--font-text);
+    font-size: var(--font-size-h2);
+    color: var(--color-black);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+.about-content h3{
+    font-family: var(--font-text);
+    font-size: var(--font-size-h3);
+    color: var(--color-brand);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.section-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 520px;
+    padding: 60px;
+    background-color: var(--color-black);
+}
+
+.menu-content {
+    text-align: center;
+    color: var(--color-text);
+}
+
+.menu-content h2 {
+    margin-bottom: 16px;
+    font-family: var(--font-text);
+    font-size: var(--font-size-h2);
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.menu-content p {
+    max-width: 600px;
+    font-family: var(--font-text);
+    line-height: 1.5;
+}
+
+.menu-images {
+    display: grid;
+    grid-template-columns: repeat(3, 250px);
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.menu-images img {
+    width: 250px;
+    height: 353px;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .menu-images {
+        grid-template-columns: repeat(1, 250px);
+    }
+}

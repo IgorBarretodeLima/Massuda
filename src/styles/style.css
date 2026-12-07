@@ -137,47 +137,179 @@ main h1 span{
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 520px;
-    padding: 60px;
-    background-color: var(--color-black);
+    position: relative;
+    min-height: 860px;
+    padding: 58px 60px 50px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(255,255,255,.96), rgba(255,255,255,.96)),
+        url(../assets/images/cardapio.png) center center / cover no-repeat,
+        #fff;
 }
 
-.menu-content {
-    text-align: center;
-    color: var(--color-text);
+.section-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 18px;
+    background:
+        linear-gradient(90deg, #be1323 0 25%, #d33a47 25% 50%, #9b0d19 50% 75%, #e5e5e5 75%);
+    border-bottom: 1px solid #ddd;
 }
 
-.menu-content h2 {
-    margin-bottom: 16px;
+.menu-heading {
+    position: relative;
+    z-index: 2;
+    margin: 12px 0 36px;
+}
+
+.menu-heading h2 {
     font-family: var(--font-text);
     font-size: var(--font-size-h2);
     font-weight: 400;
-    color: var(--color-text);
+    color: #282828;
+    letter-spacing: 1px;
 }
 
-.menu-content p {
-    max-width: 600px;
-    font-family: var(--font-text);
-    line-height: 1.5;
-}
-
-.menu-images {
-    display: grid;
-    grid-template-columns: repeat(3, 250px);
+.menu-offers {
+    position: relative;
+    z-index: 2;
+    display: flex;
     justify-content: center;
-    gap: 60px;
+    gap: 70px;
     width: 100%;
-    margin-top: 40px;
 }
 
-.menu-images img {
+.menu-card {
+    position: relative;
     width: 250px;
     height: 353px;
-    object-fit: cover;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+}
+
+.menu-card-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 22px;
+    background: var(--color-red);
+    color: #fff;
+    font-family: var(--font-text);
+    line-height: .9;
+}
+
+.menu-card-label strong {
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.menu-card-label span {
+    font-size: 22px;
+}
+
+.menu-card-extra {
+    display: none;
+}
+
+.menu-reservation {
+    position: relative;
+    z-index: 2;
+    margin: 42px 0 28px;
+    text-align: center;
+    color: #3d3d3d;
+    font-family: var(--font-text);
+}
+
+.menu-reservation p {
+    font-size: 31px;
+    line-height: 1;
+}
+
+.menu-reservation span {
+    display: block;
+    margin-top: 8px;
+    color: #c8c0ad;
+    font-size: 24px;
+}
+
+.locations {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 220px);
+    justify-content: center;
+    gap: 36px;
+    width: 100%;
+}
+
+.location {
+    text-align: center;
+}
+
+.location h3 {
+    margin-bottom: 18px;
+    color: #303030;
+    font-family: var(--font-text);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.location a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    margin: 0 18px 18px;
+    background: var(--color-red);
+    color: #fff;
+    font-family: var(--font-text);
+    font-size: 11px;
+}
+
+.location a.secondary {
+    background: transparent;
+    background: #be1323;
 }
 
 @media (max-width: 900px) {
-    .menu-images {
-        grid-template-columns: repeat(1, 250px);
+    .section-menu {
+        min-height: auto;
+        padding-inline: 20px;
+    }
+
+    .menu-offers,
+    .locations {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .menu-offers {
+        align-items: center;
+    }
+
+    .locations {
+        display: grid;
+        gap: 18px;
+    }
+
+    .location {
+        width: 220px;
+        justify-self: center;
+    }
+
+    .menu-card-extra {
+        display: none;
     }
 }

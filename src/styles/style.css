@@ -5,6 +5,9 @@ header {
     justify-content: space-around;
     align-items: center;
     background-color: var(--color-black);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header-navigation {
@@ -26,7 +29,7 @@ header {
 
 .itens-navigation {
     display: flex;
-    justify-content: flex;
+    justify-content: flex-end;
     align-items: center;
     padding: 10px 160px;
     gap: 0px 20px;
@@ -38,17 +41,16 @@ header {
     font-size: var(--font-size-body);
     font-weight: 400;
     color: var(--color-text);
-    font-weight: 400;
-
 }
 
+.itens-navigation a span,
 .itens-navigation a spam {
     color: var(--color-brand);
 }
-main{
 
+main {
     height: 80vh;
-    background-image:url(../assets/images/inicial.svg);
+    background-image: url(../assets/images/inicial.svg);
     background-repeat: no-repeat;
     background-size: cover;
     background-color: var(--color-black);
@@ -59,7 +61,8 @@ main{
     padding-bottom: 60px;
     padding-left: 60px;
 }
-h1{
+
+h1 {
     position: relative;
     bottom: 200px;
     margin-left: 70px;
@@ -70,7 +73,8 @@ h1{
     font-weight: 400;
     justify-content: center;
 }
-main h1 span{
+
+main h1 span {
     color: var(--color-brand);
 }
 
@@ -87,6 +91,9 @@ main h1 span{
 .about-content {
     flex: 1;
     order: 2;
+    display: grid;
+    justify-items: center;
+    text-align: center;
 }
 
 .about-images {
@@ -98,34 +105,30 @@ main h1 span{
 
 .about-images img {
     display: block;
-    gap: 20px 260px 20px 120px;
     width: 600px;
     height: 350px;
     object-fit: cover;
 }
-.about-content {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-}
 
-.about-content p{
+.about-content p {
     font-family: var(--font-text);
     font-size: var(--font-size-body);
     color: var(--color-black);
     line-height: 1.5;
     margin-bottom: 20px;
     font-weight: 400;
-     width: 800px;
+    width: 800px;
 }
-.about-content h2{
+
+.about-content h2 {
     font-family: var(--font-text);
     font-size: var(--font-size-h2);
     color: var(--color-black);
     margin-bottom: 20px;
     font-weight: 400;
 }
-.about-content h3{
+
+.about-content h3 {
     font-family: var(--font-text);
     font-size: var(--font-size-h3);
     color: var(--color-brand);
@@ -133,43 +136,78 @@ main h1 span{
     font-weight: 400;
 }
 
+/* ==================== SEÇÃO CARDÁPIO ==================== */
+
 .section-menu {
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
     min-height: 860px;
-    padding: 58px 60px 50px;
-    overflow: hidden;
-    background:
-        linear-gradient(rgba(255,255,255,.96), rgba(255,255,255,.96)),
-        url(../assets/images/cardapio.png) center center / cover no-repeat,
-        #fff;
+    padding: 58px 60px 70px;
+    overflow: visible;
+    background-color: #ffffff;
 }
 
-.section-menu::before {
-    content: "";
+.menu-bg-koi {
     position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    height: 18px;
-    background:
-        linear-gradient(90deg, #be1323 0 25%, #d33a47 25% 50%, #9b0d19 50% 75%, #e5e5e5 75%);
-    border-bottom: 1px solid #ddd;
+    left: auto;
+    right: 0;
+    top: -413px;
+    width: 463px;
+    height: 826px;
+    object-fit: fill;
+    transform: translateY(22vh);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.menu-bg-koi-bottom {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: -413px;
+    width: 613px;
+    height: 826px;
+    transform: translateY(calc(-22vh - 140px));
 }
 
 .menu-heading {
     position: relative;
     z-index: 2;
-    margin: 12px 0 36px;
+    margin: 12px 0 12px;
+    text-align: center;
 }
 
-.menu-heading h2 {
+.menu-heading h2,
+.menu-reservation h2 {
     font-family: var(--font-text);
     font-size: var(--font-size-h2);
     font-weight: 400;
     color: #282828;
     letter-spacing: 1px;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.menu-heading h2::after,
+.menu-reservation h2::after {
+    content: "";
+    display: block;
+    width: 130px;
+    height: 1px;
+    background-color: #7a7a7a;
+    margin: 10px auto 0;
+}
+
+.menu-intro {
+    position: relative;
+    z-index: 2;
+    margin: 0 0 42px;
+    color: #282828;
+    font-family: var(--font-text);
+    font-size: var(--font-size-h3);
+    text-align: center;
 }
 
 .menu-offers {
@@ -177,21 +215,22 @@ main h1 span{
     z-index: 2;
     display: flex;
     justify-content: center;
-    gap: 70px;
+    gap: 150px;
     width: 100%;
 }
 
 .menu-card {
     position: relative;
-    width: 250px;
-    height: 353px;
+    width: 240px;
+    height: 345px;
+    overflow: hidden;
 }
 
 .menu-card img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+    object-fit: cover;
+    display: block;
 }
 
 .menu-card-label {
@@ -199,58 +238,63 @@ main h1 span{
     left: 0;
     right: 0;
     bottom: 0;
-    min-height: 68px;
+    min-height: 76px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    padding: 8px 22px;
-    background: var(--color-red);
+    text-align: center;
+    padding: 10px 16px;
+    background: var(--color-red, #be2424);
     color: #fff;
     font-family: var(--font-text);
-    line-height: .9;
+    line-height: 1.05;
 }
 
 .menu-card-label strong {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 400;
+    letter-spacing: 0.5px;
 }
 
 .menu-card-label span {
-    font-size: 22px;
+    font-size: 21px;
+    margin-top: 2px;
 }
 
-.menu-card-extra {
-    display: none;
-}
 
 .menu-reservation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 47px 83px 103px 113px;
     position: relative;
     z-index: 2;
-    margin: 42px 0 28px;
+    margin: 70px 0;
     text-align: center;
-    color: #3d3d3d;
+    color: #282828;
+}
+
+.menu-reservation h2 {
     font-family: var(--font-text);
+    color: var(--color-black);
+    font-size: var(--font-size-h2);
 }
 
-.menu-reservation p {
-    font-size: 31px;
-    line-height: 1;
-}
-
-.menu-reservation span {
+.menu-reservation h2 span {
     display: block;
-    margin-top: 8px;
-    color: #c8c0ad;
-    font-size: 24px;
+    margin-top: 6px;
+    color: #b59862;
+
 }
 
 .locations {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(4, 220px);
+    grid-template-columns: repeat(4, 210px);
     justify-content: center;
-    gap: 36px;
+    gap: 45px;
     width: 100%;
 }
 
@@ -259,57 +303,113 @@ main h1 span{
 }
 
 .location h3 {
-    margin-bottom: 18px;
-    color: #303030;
+    width: 185px;
+    margin-inline: auto;
+    margin-bottom: 22px;
+    color: #282828;
     font-family: var(--font-text);
-    font-size: 20px;
+    font-size: var(--font-size-h3);
     font-weight: 400;
+    letter-spacing: 0.5px;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .location a {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 30px;
-    margin: 0 18px 18px;
-    background: var(--color-red);
+    height: 36px;
+    margin: 0 auto 22px;
+    width: 185px;
+    background: var(--color-red, #be2424);
     color: #fff;
     font-family: var(--font-text);
-    font-size: 11px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: opacity 0.2s;
 }
 
-.location a.secondary {
-    background: transparent;
-    background: #be1323;
+.location a:hover {
+    opacity: 0.88;
 }
+
+/* ==================== RESPONSIVO ==================== */
 
 @media (max-width: 900px) {
+    .section-menu {
+        --font-size-h3: 16px;
+    }
+
+    .menu-bg-koi {
+        width: 360px;
+        height: 36vh;
+    }
+
+    .menu-bg-koi-bottom {
+        width: 463px;
+        height: 70vh;
+    }
+
+    .section-history {
+        min-height: auto;
+        gap: 32px;
+        padding: 50px 24px;
+    }
+
+    .about-content p {
+        width: 100%;
+    }
+
+    .about-images img {
+        width: 260px;
+        height: 220px;
+    }
+
     .section-menu {
         min-height: auto;
         padding-inline: 20px;
     }
 
-    .menu-offers,
-    .locations {
-        grid-template-columns: 1fr;
-        flex-direction: column;
-    }
-
     .menu-offers {
-        align-items: center;
+        flex-direction: row;
+        gap: 90px;
     }
 
     .locations {
-        display: grid;
-        gap: 18px;
+        grid-template-columns: repeat(4, 144px);
+        gap: 10px;
     }
 
     .location {
-        width: 220px;
+        width: 144px;
         justify-self: center;
     }
 
-    .menu-card-extra {
-        display: none;
+    .location a {
+        width: 140px;
+        font-size: 10px;
+    }
+
+    .location h3 {
+        width: 140px;
+    }
+
+    .menu-card {
+        width: 160px;
+        height: 260px;
+    }
+}
+
+@media (max-width: 680px) {
+    .menu-offers {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .locations {
+        grid-template-columns: 1fr;
+        gap: 24px;
     }
 }

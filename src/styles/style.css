@@ -1,5 +1,12 @@
 @import url(./global.css);
 
+body {
+    background-image: url(../assets/images/backgrond.svg);
+    background-position: top center;
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+}
+
 header {
     display: flex;
     justify-content: space-around;
@@ -8,6 +15,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
+    min-height: clamp(68px, 9vh, 108px);
 }
 
 .header-navigation {
@@ -15,14 +23,20 @@ header {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    padding: 10px 60px;
+    padding: 1vh 3vw;
+}
+
+.header-navigation > img {
+    display: block;
+    width: clamp(40px, 4.5vw, 64px);
+    height: auto;
 }
 
 .header-navigation h2 {
     margin-right: auto;
-    padding: 10px 24px 10px 60px;
+    padding: 1vh 1.5vw 1vh 2vw;
     font-family: var(--font-text);
-    font-size: var(--font-size-h2);
+    font-size: clamp(1.4rem, 3vw, 3rem);
     font-weight: 400;
     color: var(--color-text);
 }
@@ -31,12 +45,12 @@ header {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding: 10px 160px;
-    gap: 0px 20px;
+    padding: 1vh 0;
+    gap: 0 1vw;
 }
 
 .itens-navigation a {
-    padding: 10px 24px;
+    padding: 1vh 1vw;
     font-family: var(--font-text);
     font-size: var(--font-size-body);
     font-weight: 400;
@@ -58,18 +72,17 @@ main {
     flex-direction: column;
     justify-content: flex-end;
     display: flex;
-    padding-bottom: 60px;
-    padding-left: 60px;
+    padding-bottom: 6vh;
+    padding-left: 4vw;
 }
 
 h1 {
     position: relative;
-    bottom: 200px;
-    margin-left: 70px;
+    margin-left: 2vw;
     color: var(--color-text);
     font-family: var(--font-text);
     font-size: var(--font-size-h1);
-    width: 800px;
+    width: min(62vw, 800px);
     font-weight: 400;
     justify-content: center;
 }
@@ -83,9 +96,9 @@ main h1 span {
     justify-content: space-between;
     align-items: center;
     min-height: 80vh;
-    background-color: var(--color-ground);
-    gap: 160px;
-    padding: 60px 60px 45px 120px;
+    background-color: transparent;
+    gap: 5vw;
+    padding: 6vh 5vw 5vh 7vw;
 }
 
 .about-content {
@@ -99,14 +112,15 @@ main h1 span {
 .about-images {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 2vh;
     order: 1;
 }
 
 .about-images img {
     display: block;
-    width: 600px;
-    height: 350px;
+    width: min(42vw, 600px);
+    height: auto;
+    aspect-ratio: 12 / 7;
     object-fit: cover;
 }
 
@@ -117,7 +131,7 @@ main h1 span {
     line-height: 1.5;
     margin-bottom: 20px;
     font-weight: 400;
-    width: 800px;
+    width: min(100%, 800px);
 }
 
 .about-content h2 {
@@ -143,10 +157,11 @@ main h1 span {
     flex-direction: column;
     align-items: center;
     position: relative;
-    min-height: 860px;
-    padding: 58px 60px 70px;
-    overflow: visible;
-    background-color: #ffffff;
+    min-height: 90vh;
+    padding: 6vh 5vw 8vh;
+    overflow-x: clip;
+    overflow-y: visible;
+    background-color: transparent;
 }
 
 .menu-bg-koi {
@@ -154,12 +169,12 @@ main h1 span {
     left: auto;
     right: 0;
     top: -413px;
-    width: 463px;
-    height: 826px;
+    width: min(40.8vw, 555px);
+    height: 110.4vh;
     object-fit: fill;
-    transform: translateY(22vh);
+    transform: translate(17%, 22vh);
     pointer-events: none;
-    z-index: 3;
+    z-index: 1;
 }
 
 .menu-bg-koi-bottom {
@@ -167,9 +182,9 @@ main h1 span {
     right: auto;
     top: auto;
     bottom: -413px;
-    width: 613px;
-    height: 826px;
-    transform: translateY(calc(-22vh - 140px));
+    width: min(54vw, 736px);
+    height: 110.4vh;
+    transform: translate(-18.6%, calc(-22vh - 180px));
 }
 
 .menu-heading {
@@ -215,14 +230,15 @@ main h1 span {
     z-index: 2;
     display: flex;
     justify-content: center;
-    gap: 150px;
+    gap: 10vw;
     width: 100%;
 }
 
 .menu-card {
     position: relative;
-    width: 240px;
-    height: 345px;
+    width: clamp(150px, 20vw, 240px);
+    height: auto;
+    aspect-ratio: 16 / 23;
     overflow: hidden;
 }
 
@@ -303,7 +319,7 @@ main h1 span {
 }
 
 .location h3 {
-    width: 185px;
+    width: min(100%, 185px);
     margin-inline: auto;
     margin-bottom: 22px;
     color: #282828;
@@ -312,7 +328,6 @@ main h1 span {
     font-weight: 400;
     letter-spacing: 0.5px;
     text-align: center;
-    white-space: nowrap;
 }
 
 .location a {
@@ -337,24 +352,53 @@ main h1 span {
 /* ==================== RESPONSIVO ==================== */
 
 @media (max-width: 900px) {
+    .header-navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-inline: 3vw;
+    }
+
+    .header-navigation > img {
+        width: clamp(40px, 6vw, 56px);
+    }
+
+    .header-navigation h2 {
+        margin-right: 0;
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+    }
+
+    .header-navigation nav {
+        width: 100%;
+    }
+
+    .itens-navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0 0.5vw;
+    }
+
+    .itens-navigation a {
+        font-size: clamp(0.75rem, 1.6vw, 1rem);
+    }
+
     .section-menu {
         --font-size-h3: 16px;
     }
 
     .menu-bg-koi {
-        width: 360px;
-        height: 36vh;
+        width: 48vw;
+        height: 43.2vh;
     }
 
     .menu-bg-koi-bottom {
-        width: 463px;
-        height: 70vh;
+        width: 62.4vw;
+        height: 84vh;
     }
 
     .section-history {
         min-height: auto;
-        gap: 32px;
-        padding: 50px 24px;
+        gap: 4vw;
+        padding: 6vh 4vw;
     }
 
     .about-content p {
@@ -362,8 +406,7 @@ main h1 span {
     }
 
     .about-images img {
-        width: 260px;
-        height: 220px;
+        width: min(40vw, 320px);
     }
 
     .section-menu {
@@ -373,43 +416,114 @@ main h1 span {
 
     .menu-offers {
         flex-direction: row;
-        gap: 90px;
+        gap: 8vw;
     }
 
     .locations {
-        grid-template-columns: repeat(4, 144px);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 10px;
     }
 
     .location {
-        width: 144px;
+        width: 100%;
         justify-self: center;
     }
 
     .location a {
-        width: 140px;
+        width: min(100%, 140px);
         font-size: 10px;
     }
 
     .location h3 {
-        width: 140px;
+        width: 100%;
     }
 
     .menu-card {
-        width: 160px;
-        height: 260px;
+        width: clamp(130px, 22vw, 200px);
     }
 }
 
 @media (max-width: 680px) {
+    .header-navigation {
+        justify-content: flex-start;
+        padding: 1vh 4vw;
+    }
+
+    .header-navigation h2 {
+        padding: 1vh 2vw;
+        font-size: clamp(1.35rem, 6vw, 2rem);
+    }
+
+    .itens-navigation {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .itens-navigation a {
+        display: block;
+        padding: 1vh 0.5vw;
+        text-align: center;
+        font-size: var(--font-size-body);
+    }
+
+    main {
+        min-height: 70vh;
+        height: auto;
+        padding: 0 6vw 6vh;
+        background-position: center;
+    }
+
+    h1 {
+        width: 100%;
+        margin-left: 0;
+        font-size: var(--font-size-h1);
+    }
+
+    .section-history {
+        flex-direction: column;
+        gap: 5vh;
+        padding: 6vh 6vw;
+    }
+
+    .about-images {
+        order: 2;
+        width: 100%;
+        flex-direction: row;
+        gap: 3vw;
+    }
+
+    .about-images img {
+        width: calc(50% - 1.5vw);
+        aspect-ratio: 1 / 1;
+    }
+
+    .about-content {
+        order: 1;
+    }
+
+    .about-content p {
+        width: 100%;
+    }
+
     .menu-offers {
         flex-direction: column;
         align-items: center;
         gap: 32px;
     }
 
+    .menu-card {
+        width: min(68vw, 260px);
+    }
+
     .locations {
         grid-template-columns: 1fr;
         gap: 24px;
     }
+}
+
+.rodizio {
+    display: block;
+    width: 100%;
+    height: auto;
 }
